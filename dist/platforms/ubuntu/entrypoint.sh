@@ -15,7 +15,7 @@ fullProjectPath="$GITHUB_WORKSPACE/$PROJECT_PATH"
 
 if [[ "$BUILD_TARGET" == "Android" ]]; then
   export JAVA_HOME="$(awk -F'=' '/JAVA_HOME=/{print $2}' /usr/bin/unity-editor.d/*)"
-  ANDROID_HOME_DIRECTORY="$(awk -F'=' '/ANDROID_HOME=/{print $2}' /usr/bin/unity-editor.d/*)"
+  ANDROID_HOME_DIRECTORY=/opt/unity/Editor/Data/PlaybackEngines/AndroidPlayer/SDK
   SDKMANAGER=$(find $ANDROID_HOME_DIRECTORY/cmdline-tools -name sdkmanager)
   if [ -z "${SDKMANAGER}" ]
   then
